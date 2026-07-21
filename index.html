@@ -1,39 +1,42 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vue Application | v-for</title>
-  </head>
-  <body>
-    <div id="app">
-      <h1>Quotes App {{totalQuotes}}</h1>
-      <br />
-      <input
-        type="text"
-        placeholder="Add quote"
-        @keypress.enter="addQuote"
-        v-model="message"
-      />
-      <input
-        type="text"
-        placeholder="Add Author"
-        @keypress.enter="addQuote"
-        v-model="author"
-      />
-      <br />
-      <br />
-      <br />
-      <button v-on:click="toggleAuthor">Author</button>
-      <button v-on:click="addQuote">Add quote</button>
-      <ul>
-        <li v-for="({ quote, author }, index) in quotes">
-          <span>{{ index + 1}} - {{ quote }}</span>
-          <blockquote v-show="showAuthor">{{ author }}</blockquote>
-        </li>
-      </ul>
-    </div>
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <script src="app.js"></script>
-  </body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>App frases</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<h1>App frases</h1>
+		<main id="app">
+			<section>
+				<p class="title">Agregar nueva frase</p>
+				<input type="text" placeholder="Frase" @keypress.enter="addPhrase" v-model="message" />
+				<br />
+				<br />
+				<input type="text" placeholder="Autor" @keypress.enter="addPhrase" v-model="author" />
+				<br />
+				<br />
+				<button v-on:click="addPhrase">Agregar frase</button>
+				<br />
+				<br />
+				<button v-on:click="toggleAuthor">Ocultar autor</button>
+			</section>
+			<section>
+				<p class="title">Cantidad de frases: {{totalPhrases}}</p>
+				<ul>
+					<li v-for="({ phrase, author }, index) in phrases">
+						<span>{{ index + 1}} - {{ phrase }}</span>
+						<!-- 
+						v-if = Elimina el objeto
+						v-if = Oculta el objeto con style="display: none;"
+						-->
+						<blockquote v-show="showAuthor">{{ author }}</blockquote>
+					</li>
+				</ul>
+			</section>
+		</main>
+		<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+		<script type="module" src="app.js"></script>
+	</body>
 </html>

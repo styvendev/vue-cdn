@@ -1,67 +1,52 @@
+/* importar las funciones necesarias de Vue */
 const { createApp, ref, computed } = Vue;
+/* Importar obejto */
+import originalPhrases from "./datos.js";
 
-const originalQuotes = [
-  {
-    quote:
-      "The night is darkest just before the dawn. And I promise you, the dawn is coming.",
-    author: "Harvey Dent, The Dark Knight",
-  },
-  {
-    quote: "I believe what doesn’t kill you simply makes you, stranger.",
-    author: "The Joker, The Dark Knight",
-  },
-  {
-    quote:
-      "Your anger gives you great power. But if you let it, it will destroy you… As it almost did me",
-    author: "Henri Ducard, Batman Begins",
-  },
-  {
-    quote:
-      "You either die a hero or live long enough to see yourself become the villain.",
-    author: "Harvey Dent, The Dark Knight",
-  },
-  {
-    quote: "If you’re good at something, never do it for free.",
-    author: "The Joker, The Dark Knight",
-  },
-  {
-    quote: "Yes, father. I shall become a bat.",
-    author: "Bruce Wayne/Batman, Batman: Year One",
-  },
-];
-
+/* crear la aplicación en Vue */
 const app = createApp({
+  
+  /* 
+  template: `
+  <h1>{{message}}</h1>
+  <p>{{name}}</p>`,
+   */
+
   setup() {
+    /* ref = permite crear una variable reactiva */
     const showAuthor = ref(true);
-    const quotes = ref(originalQuotes);
-    const totalQuotes = computed(() => quotes.value.length);
+    const phrases = ref(originalPhrases)
+    const totalPhrases = computed(() => phrases.value.length);
     const message = ref("");
     const author = ref("");
 
+    /* Funcion para oculta o mostrar el autor de las frases */
     const toggleAuthor = () => {
       showAuthor.value = !showAuthor.value;
     };
 
-    const addQuote = () => {
+    /* Funcion para agregar una nueva frase */
+    const addPhrase = () => {
       if (message.value === "" || author.value === "") {
         alert("Ingresar valores para ambos campos");
         return;
       }
-      quotes.value.push({ quote: message.value, author: author.value });
+      phrases.value.push({ phrase: message.value.trim(), author: author.value.trim() });
       message.value = "";
       author.value = "";
     };
 
     return {
-      quotes,
+      phrases,
       showAuthor,
-      totalQuotes,
+      totalPhrases,
       message,
       author,
       toggleAuthor,
-      addQuote,
+      addPhrase,
     };
   },
 });
 
+/* Montar la aplicación en HTML*/
 app.mount("#app");
